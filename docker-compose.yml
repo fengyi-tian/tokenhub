@@ -1,0 +1,21 @@
+# AI Token 零售站 —— Docker Compose
+# 用法：docker compose up -d --build
+
+services:
+  tokenhub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tokenhub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
